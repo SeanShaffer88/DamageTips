@@ -1,3 +1,4 @@
+import json
 import subprocess
 import sys
 import tempfile
@@ -65,7 +66,7 @@ def direct_heals(spell, gain=0, *, repetitions=20, spread=1, multiplier=1.5,
 
 class ValidatorTest(unittest.TestCase):
     def run_case(self, spell, low, high, *, build="70938", header=HEADER,
-                 high_power="200", same_path=False):
+                 high_power="200", same_path=False, as_json=False):
         with tempfile.TemporaryDirectory() as directory:
             low_log = Path(directory, "low.txt")
             high_log = low_log if same_path else Path(directory, "high.txt")
@@ -75,9 +76,22 @@ class ValidatorTest(unittest.TestCase):
                 [sys.executable, "-B", str(SCRIPT), "--build", build, "--spell-id", str(spell),
                  "--caster-guid", CASTER, "--recipient-guid", RECIPIENT,
                  "--low-log", str(low_log), "--low-healing-power", "0",
-                 "--high-log", str(high_log), "--high-healing-power", high_power],
+                 "--high-log", str(high_log), "--high-healing-power", high_power] + (["--json"] if as_json else []),
                 capture_output=True, text=True, check=False,
             )
+
+    def test_json_reports_checks_without_echoing_player_identifiers(self):
+        low = [110, 100, 90, 80, 70, 60, 50]
+        high = [123, 113, 103, 93, 83, 73, 63]
+        spell = 408120
+        report = self.run_case(spell, cast(1, spell, low, 1), cast(1, spell, high, 1), as_json=True)
+        payload = json.loads(report.stdout)
+        self.assertEqual(payload["spell_id"], spell)
+        self.assertEqual(payload["build"], 70938)
+        self.assertEqual(len(payload["checks"]), 3)
+        self.assertEqual(payload["status"], {0: "PASS", 2: "FAIL", 3: "INCONCLUSIVE"}[report.returncode])
+        self.assertNotIn(CASTER, report.stdout)
+        self.assertNotIn(RECIPIENT, report.stdout)
 
     def test_wild_growth_uses_decay_order_raw_healing_and_one_recipient(self):
         low_values = [110, 100, 90, 80, 70, 60, 50]

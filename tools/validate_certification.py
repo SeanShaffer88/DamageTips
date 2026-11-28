@@ -130,13 +130,30 @@ EVIDENCE = {
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--lua", required=True, help="Trusted installed Lua 5.1 executable")
+    method = parser.add_mutually_exclusive_group(required=True)
+    method.add_argument("--lua", help="Trusted installed Lua 5.1 executable")
+    method.add_argument("--offline-manifest", action="store_true", help="Check recorded evidence and file hashes without executing Lua")
     parser.add_argument("--write", action="store_true", help="Refresh inventory after reviewing source/evidence changes")
     parser.add_argument("--baseline", type=Path, help="Explicit historical 70888 CSV directory (requires --live)")
     parser.add_argument("--live", type=Path, help="Explicit historical 70938 CSV directory (requires --baseline)")
     args = parser.parse_args()
     if (args.baseline is None) != (args.live is None):
         parser.error("--baseline and --live must be supplied together")
+    if args.offline_manifest:
+        if args.write or args.baseline is not None:
+            parser.error("--offline-manifest cannot write evidence or replay historical captures")
+        try:
+            data = json.loads(MANIFEST.read_text(encoding="utf-8"))
+            recorded = {entry["build"]: entry["ranks"] for entry in data["builds"]}
+            count = validate(data, recorded)
+        except (OSError, KeyError, TypeError, ValueError) as error:
+            parser.exit(1, f"Recorded evidence failed verification: {error}\n")
+        print(json.dumps({
+            "manifest_verified": True, "runtime_coverage_verified": False,
+            "historical_replay_performed": False, "recorded_rank_entries": count,
+            "builds": {build: len(ranks) for build, ranks in recorded.items()},
+        }))
+        return
     actual = coverage(args.lua)
     if args.write:
         data = {"schemaVersion": 1, "hashFormat": "sha256-text-lf",
