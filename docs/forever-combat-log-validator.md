@@ -121,3 +121,8 @@ The parser follows the timestamp and header observed by the
 [Forever data parser](https://github.com/tzcnt/forever-data/blob/main/analysis/analyze.py)
 and the 36-field advanced healing row documented by the
 [WowCoach parser reference](https://wowcoach.gg/docs/combat-log/damage-and-healing).
+
+Add `--json` to print one report with the overall result, individual checks,
+and counts of complete and skipped casts when relevant. The exit codes are
+unchanged. The report does not include player names, player identifiers, or
+raw log lines.

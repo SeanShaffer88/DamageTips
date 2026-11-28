@@ -3,6 +3,8 @@ import copy
 import importlib.util
 import json
 from pathlib import Path
+import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -16,6 +18,17 @@ class CertificationTests(unittest.TestCase):
     def setUp(self):
         self.data = json.loads(cert.MANIFEST.read_text(encoding="utf-8"))
         self.actual = {row["build"]: copy.deepcopy(row["ranks"]) for row in self.data["builds"]}
+
+    def test_no_lua_inventory_report_does_not_claim_runtime_coverage(self):
+        command = [sys.executable, "-B", str(ROOT / "tools/validate_certification.py"), "--offline-manifest"]
+        report = subprocess.run(command, check=True, capture_output=True)
+        data = json.loads(report.stdout)
+        self.assertTrue(data["manifest_verified"])
+        self.assertFalse(data["runtime_coverage_verified"])
+        self.assertFalse(data["historical_replay_performed"])
+        self.assertEqual(data["recorded_rank_entries"], 445)
+        rejected = subprocess.run(command + ["--write"], capture_output=True)
+        self.assertEqual(rejected.returncode, 2)
 
     def test_current_inventory(self):
         self.assertEqual(cert.validate(self.data, self.actual), 445)

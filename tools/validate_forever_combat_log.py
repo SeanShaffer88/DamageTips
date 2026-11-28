@@ -3,6 +3,7 @@
 
 import argparse
 import csv
+import json
 import re
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
@@ -378,6 +379,7 @@ def main():
     for level in ("low", "high"):
         parser.add_argument(f"--{level}-log", type=Path, required=True)
         parser.add_argument(f"--{level}-healing-power", type=int, required=True)
+    parser.add_argument('--json', action='store_true', help='Write one machine-readable report')
     args = parser.parse_args()
     power_delta = args.high_healing_power - args.low_healing_power
     if args.low_healing_power < 0 or power_delta < 50:
@@ -397,7 +399,7 @@ def main():
             reason = str(error) if isinstance(error, InvalidLog) else "file is unreadable as UTF-8 text"
             parser.error(f"{label} capture: {reason}")
 
-    print(f"{model.name} ({spell}), declared Forever build {args.build}")
+    casts = None
     if isinstance(model, DirectModel):
         low, high = (capture.direct_noncrits for capture in captures)
         checks = [
@@ -421,16 +423,39 @@ def main():
         ]
         if model is RIPTIDE:
             checks.append(("Initial heal absence", check_initial_heal(low, high, captures)))
-        print(f"Complete matching casts: low {len(low)}, high {len(high)}. "
-              f"Incomplete or ambiguous casts skipped: low {captures[0].discarded}, high {captures[1].discarded}.")
+        casts = {
+            "low": {"complete": len(low), "discarded": captures[0].discarded},
+            "high": {"complete": len(high), "discarded": captures[1].discarded},
+        }
     status_names = {0: "PASS", 2: "FAIL", 3: "INCONCLUSIVE"}
-    for label, (status, message) in checks:
-        print(f"{status_names[status]} {label}: {message}")
-    if model is RIPTIDE:
-        print("N/A Initial healing-power gain: Riptide has no initial heal on build 70938")
-        print("N/A Initial crit multiplier: Riptide has no initial heal on build 70938")
     statuses = {status for _, (status, _) in checks}
-    return 2 if 2 in statuses else max(statuses)
+    result = 2 if 2 in statuses else max(statuses)
+    not_applicable = []
+    if model is RIPTIDE:
+        not_applicable = ["Initial healing-power gain", "Initial crit multiplier"]
+    if args.json:
+        print(json.dumps({
+            "build": args.build,
+            "spell_id": args.spell_id,
+            "spell": model.name,
+            "status": status_names[result],
+            "casts": casts,
+            "checks": [
+                {"name": label, "status": status_names[status], "detail": message}
+                for label, (status, message) in checks
+            ],
+            "not_applicable": not_applicable,
+        }))
+    else:
+        print(f"{model.name} ({spell}), declared Forever build {args.build}")
+        if casts is not None:
+            print(f"Complete matching casts: low {casts['low']['complete']}, high {casts['high']['complete']}. "
+                  f"Incomplete or ambiguous casts skipped: low {casts['low']['discarded']}, high {casts['high']['discarded']}.")
+        for label, (status, message) in checks:
+            print(f"{status_names[status]} {label}: {message}")
+        for label in not_applicable:
+            print(f"N/A {label}: Riptide has no initial heal on build 70938")
+    return result
 
 
 if __name__ == "__main__":
