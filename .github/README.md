@@ -1,8 +1,14 @@
 # DamageTips
 
+Add damage, healing, and mana details to spell tooltips in WoW: Forever.
+
+Download the current add-on ZIP. Advanced estimates depend on a supported game build; basic tooltip details remain available when those estimates are switched off.
+
+[Download the add-on ZIP](https://github.com/SeanShaffer88/DamageTips/releases/download/v1.6.6/DamageTips-1.6.6.zip) · [Release notes](https://github.com/SeanShaffer88/DamageTips/releases/tag/v1.6.6)
+
 DamageTips adds DPS, HPS, absorb amounts, and mana costs to action bar and spellbook tooltips in **World of Warcraft: Forever**. It can also show damage or healing per mana, compare spell ranks, and estimate how many casts your current mana can sustain.
 
-**[Download DamageTips 1.6.5 ZIP](https://github.com/SeanShaffer88/DamageTips/releases/download/v1.6.5/DamageTips-1.6.5.zip)** · [Latest release and notes](https://github.com/SeanShaffer88/DamageTips/releases/latest)
+[See the release notes](https://github.com/SeanShaffer88/DamageTips/releases/latest).
 
 ## Install
 
