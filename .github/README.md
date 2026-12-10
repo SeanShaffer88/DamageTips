@@ -2,6 +2,10 @@
 
 Add damage, healing, and mana details to spell tooltips in WoW: Forever.
 
+**On this page:** [Start here](#start-here) · [Guide](#help-and-reference)
+
+## Start here
+
 Download the current add-on ZIP. Advanced estimates depend on a supported game build; basic tooltip details remain available when those estimates are switched off.
 
 [Download the add-on ZIP](https://github.com/SeanShaffer88/DamageTips/releases/download/v1.6.6/DamageTips-1.6.6.zip) · [Release notes](https://github.com/SeanShaffer88/DamageTips/releases/tag/v1.6.6)
@@ -15,6 +19,11 @@ DamageTips adds DPS, HPS, absorb amounts, and mana costs to action bar and spell
 1. Exit WoW. If you're upgrading, back up your existing `DamageTips` folder and its SavedVariables outside `Interface/AddOns`.
 2. Extract the ZIP into `_forever_/Interface/AddOns`. The TOC should be at `_forever_/Interface/AddOns/DamageTips/DamageTips.toc`. Keep your SavedVariables to retain your settings.
 3. Start WoW, enable DamageTips in the AddOns list, and type `/dtips` to open settings.
+
+## Help and reference
+
+<details>
+<summary>Usage and troubleshooting</summary>
 
 ## Use DamageTips
 
@@ -55,6 +64,11 @@ DamageTips targets WoW Forever 1.60.1 (Interface 16001). **Spell and attack powe
 
 DamageTips parses spell amounts from English descriptions. On other locales, information supplied by the game, such as mana cost, can still appear when available.
 
+</details>
+
+<details>
+<summary>Versions and roadmap</summary>
+
 ## What's new in 1.6.5
 
 - The GitHub bug report form has an optional field for `/dtips why` output when Expected DPS or HPS is missing.
@@ -77,3 +91,5 @@ DamageTips parses spell amounts from English descriptions. On other locales, inf
 - Use the offline combat-log validator in the source checkout to check Forever 70938 healing models. [Validator guide](../docs/forever-combat-log-validator.md).
 
 [Full manual](../README.txt) · [Changelog](../CHANGELOG.txt) · [Credits](../CREDITS.txt) · [License (GPL-3.0-or-later)](../LICENSE.txt) · [Report an issue](https://github.com/SeanShaffer88/DamageTips/issues/new?template=bug_report.yml)
+
+</details>
