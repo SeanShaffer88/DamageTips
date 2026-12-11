@@ -26,12 +26,12 @@ class CertificationTests(unittest.TestCase):
         self.assertTrue(data["manifest_verified"])
         self.assertFalse(data["runtime_coverage_verified"])
         self.assertFalse(data["historical_replay_performed"])
-        self.assertEqual(data["recorded_rank_entries"], 445)
+        self.assertEqual(data["recorded_rank_entries"], 503)
         rejected = subprocess.run(command + ["--write"], capture_output=True)
         self.assertEqual(rejected.returncode, 2)
 
     def test_current_inventory(self):
-        self.assertEqual(cert.validate(self.data, self.actual), 445)
+        self.assertEqual(cert.validate(self.data, self.actual), 503)
 
     def test_unknown_schema(self):
         self.data["schemaVersion"] = 2

@@ -1795,22 +1795,263 @@
           "mode": "healing"
         }
       ]
+    },
+    {
+      "version": "1.60.1",
+      "build": "71346",
+      "interface": 16001,
+      "ranks": [
+        {
+          "spellID": 116,
+          "mode": "scaling-only"
+        },
+        {
+          "spellID": 133,
+          "mode": "spell"
+        },
+        {
+          "spellID": 143,
+          "mode": "spell"
+        },
+        {
+          "spellID": 145,
+          "mode": "spell"
+        },
+        {
+          "spellID": 205,
+          "mode": "scaling-only"
+        },
+        {
+          "spellID": 837,
+          "mode": "scaling-only"
+        },
+        {
+          "spellID": 2054,
+          "mode": "healing"
+        },
+        {
+          "spellID": 2055,
+          "mode": "healing"
+        },
+        {
+          "spellID": 2060,
+          "mode": "healing"
+        },
+        {
+          "spellID": 2061,
+          "mode": "healing"
+        },
+        {
+          "spellID": 3140,
+          "mode": "spell"
+        },
+        {
+          "spellID": 5143,
+          "mode": "spell"
+        },
+        {
+          "spellID": 5144,
+          "mode": "spell"
+        },
+        {
+          "spellID": 5145,
+          "mode": "spell"
+        },
+        {
+          "spellID": 5185,
+          "mode": "healing"
+        },
+        {
+          "spellID": 5186,
+          "mode": "healing"
+        },
+        {
+          "spellID": 5187,
+          "mode": "healing"
+        },
+        {
+          "spellID": 5188,
+          "mode": "healing"
+        },
+        {
+          "spellID": 5189,
+          "mode": "healing"
+        },
+        {
+          "spellID": 6063,
+          "mode": "healing"
+        },
+        {
+          "spellID": 6064,
+          "mode": "healing"
+        },
+        {
+          "spellID": 6778,
+          "mode": "healing"
+        },
+        {
+          "spellID": 7322,
+          "mode": "scaling-only"
+        },
+        {
+          "spellID": 8400,
+          "mode": "spell"
+        },
+        {
+          "spellID": 8401,
+          "mode": "spell"
+        },
+        {
+          "spellID": 8402,
+          "mode": "spell"
+        },
+        {
+          "spellID": 8406,
+          "mode": "scaling-only"
+        },
+        {
+          "spellID": 8407,
+          "mode": "scaling-only"
+        },
+        {
+          "spellID": 8408,
+          "mode": "scaling-only"
+        },
+        {
+          "spellID": 8416,
+          "mode": "spell"
+        },
+        {
+          "spellID": 8417,
+          "mode": "spell"
+        },
+        {
+          "spellID": 8903,
+          "mode": "healing"
+        },
+        {
+          "spellID": 9472,
+          "mode": "healing"
+        },
+        {
+          "spellID": 9473,
+          "mode": "healing"
+        },
+        {
+          "spellID": 9474,
+          "mode": "healing"
+        },
+        {
+          "spellID": 9758,
+          "mode": "healing"
+        },
+        {
+          "spellID": 9888,
+          "mode": "healing"
+        },
+        {
+          "spellID": 9889,
+          "mode": "healing"
+        },
+        {
+          "spellID": 10148,
+          "mode": "spell"
+        },
+        {
+          "spellID": 10149,
+          "mode": "spell"
+        },
+        {
+          "spellID": 10150,
+          "mode": "spell"
+        },
+        {
+          "spellID": 10151,
+          "mode": "spell"
+        },
+        {
+          "spellID": 10179,
+          "mode": "scaling-only"
+        },
+        {
+          "spellID": 10180,
+          "mode": "scaling-only"
+        },
+        {
+          "spellID": 10181,
+          "mode": "scaling-only"
+        },
+        {
+          "spellID": 10211,
+          "mode": "spell"
+        },
+        {
+          "spellID": 10212,
+          "mode": "spell"
+        },
+        {
+          "spellID": 10915,
+          "mode": "healing"
+        },
+        {
+          "spellID": 10916,
+          "mode": "healing"
+        },
+        {
+          "spellID": 10917,
+          "mode": "healing"
+        },
+        {
+          "spellID": 10963,
+          "mode": "healing"
+        },
+        {
+          "spellID": 10964,
+          "mode": "healing"
+        },
+        {
+          "spellID": 10965,
+          "mode": "healing"
+        },
+        {
+          "spellID": 25297,
+          "mode": "healing"
+        },
+        {
+          "spellID": 25304,
+          "mode": "scaling-only"
+        },
+        {
+          "spellID": 25306,
+          "mode": "spell"
+        },
+        {
+          "spellID": 25314,
+          "mode": "healing"
+        },
+        {
+          "spellID": 25345,
+          "mode": "spell"
+        }
+      ]
     }
   ],
   "sourceHashes": {
-    "SpellPowerModels.lua": "789ffcfc06f9aad14fd1a3e225dbf1a3dd126bbb8347f02a7577819e405af2a6",
+    "SpellPowerModels.lua": "34a49d608af4e1d7f3400109305fb8a849e6aa380c1da3e2b5f5e71fe7a2f492",
     "SpellModifiers.lua": "46d3efccffe3e05273f5244ecb4cce288ab314a47034e81d62b831b36e40455b",
-    "SpellEstimates.lua": "9c5699973337391ddc9872793af115a2703a9607f8b0604284d42798ae82f6ad",
+    "SpellEstimates.lua": "0ca2fdf809b8cdafe17711c426f3dccfff32c620e90356737520e1211bfd2c6e",
     "DamageTips.lua": "61845652aaf5d28408bb5c85523a7a9855e7b0521d3d12db2c8100cb0a7c08d4",
-    "tools/validate_forever_models.py": "171a1bf67844aa269248dee4a67ee0b2f45a19d56d872104b1bf2dcf22a917d0",
+    "tools/validate_forever_models.py": "3f7e2d473560b89f8e9baa65ac5bed7b5adf05506d476acb88de265874e16990",
     "tools/validate_forever_combat_log.py": "85299efe370d5b4939c04cf8aa447f321e7853c200b9aa1c5c06eb6277fb5612",
-    "tools/validate_certification.py": "120c2a5a8c2a5b4a262ea4db3b4290468c940313ce2464a0f0095ba717d34f46",
+    "tools/validate_certification.py": "a1255fb0ad383e28de442b0b4e163b6efbd3e4c1fb27e2f07d45202aa2a7ad5e",
     "docs/forever-70938-validation.md": "4bc56001b62e91299c47e7fde06d7b50096920c1abd93cb7d3a2f8c75ecacc22",
     "docs/wild-growth-70938-validation.md": "f666e90ffd60d5413c31ffeb68a4c995f5301e18ce48c369f841c4ae1a43667b",
     "docs/forever-combat-log-validator.md": "a488ebf6fd7690c1214a1895adaec5c7da3110b0a2d9def95af2f9d430ebfc94",
     "docs/held-tooltip-inputs.md": "a8ad5ceb278367b5e212d1b1ebd7104ce7f38387e03e8d0a50e15e77d14af502",
     "docs/german-parser.md": "e7d4399ae2e33c0f96aee64352bd62d7778326822afee12f8b1c608a9bee790a",
-    "tests/german.lua": "410a32414c844bb504ccf42c99e3c2ce347b8f797666ade886b0a31963450e70"
+    "tests/german.lua": "410a32414c844bb504ccf42c99e3c2ce347b8f797666ade886b0a31963450e70",
+    "tools/validate_forever_71346_models.py": "20cb2ee3cba3332d0172d7ee3a270282b6ce7e588b7467a600e2f773ee8d05c0",
+    "docs/forever-71346-validation.md": "9ba46afae8d4103f6f620dc4cccd89eec221e19bf0cc2f60f6d1a040b0b8fe13"
   },
   "corpusHashes": {
     "70888": {
@@ -1878,6 +2119,11 @@
         "docs/forever-combat-log-validator.md"
       ],
       "captureStatus": "capture procedure and synthetic validator fixtures; no new live capture certification"
+    },
+    "candidate71346Models": {
+      "record": "docs/forever-71346-validation.md",
+      "status": "exact client-data comparison and Lua mocks; no in-game capture",
+      "replay": "tools/validate_forever_71346_models.py --lua LUA --baseline DIR70938 --live DIR71346 --check"
     },
     "parser": {
       "locales": [

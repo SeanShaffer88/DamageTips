@@ -1,3 +1,11 @@
+1.6.7
+- Show power scaling for 58 spell ranks on WoW Forever build 71346.
+- Show expected damage or healing for 47 of these ranks.
+- Keep basic tooltip details for other ranks.
+- Read common German spell descriptions.
+- On build 70938, refresh open tooltips when estimate inputs change.
+- Offline checks passed. Not tested in-game.
+
 1.6.6
 - Run the minimap button's per-frame position update only while dragging.
 - Offline Lua regression suites, Python tests, and install ZIP verification pass.

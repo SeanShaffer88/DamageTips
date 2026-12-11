@@ -196,11 +196,13 @@ def validate_model(data, spell, model):
     return None
 
 
-def validate(baseline, live, models):
+def validate(baseline, live, models, *, historical_mana_transition=True):
     if baseline.headers != live.headers:
-        raise ValueError("CSV schemas differ between 70888 and 70938; review columns before approval")
-    if not all(allow_arcane_shot_cost(spell, baseline.get("SpellPower", spell), live.get("SpellPower", spell))
-               for spell in ARCANE_SHOT):
+        raise ValueError("CSV schemas differ between the supplied builds; review columns before approval")
+    if historical_mana_transition and not all(
+        allow_arcane_shot_cost(spell, baseline.get("SpellPower", spell), live.get("SpellPower", spell))
+        for spell in ARCANE_SHOT
+    ):
         raise ValueError("Input build fingerprint mismatch: expected all eight 70888-to-70938 Arcane Shot mana transitions")
     verified = []
     rejected = {}
@@ -241,7 +243,7 @@ def validate(baseline, live, models):
             requires_spell_records = current in roots or current not in CONDITIONAL_ONLY_IDS
             for table in SPELL_TABLES:
                 row_sets = compare(table, current, table in REQUIRED_ROWS and requires_spell_records,
-                                   allow_cost=(table == "SpellPower" and current == spell
+                                   allow_cost=(historical_mana_transition and table == "SpellPower" and current == spell
                                                and not model["expected"] and model["ranged_power"] == "0.15"))
                 for row_set in row_sets:
                     for row in row_set.values():
@@ -287,13 +289,16 @@ def validate(baseline, live, models):
     return verified, rejected, details
 
 
-def lua_allowlist(verified):
-    lines = [MARKER, "-- Reproduce with tools/validate_forever_models.py. See docs/forever-70938-validation.md.",
-             "local verified70938 = {}", "for _, spellID in ipairs({"]
+def lua_allowlist(verified, *, build="70938", tool="validate_forever_models.py"):
+    marker = f"-- BEGIN GENERATED {build} ALLOWLIST"
+    end_marker = f"-- END GENERATED {build} ALLOWLIST"
+    name = f"verified{build}"
+    lines = [marker, f"-- Reproduce with tools/{tool}. See docs/forever-{build}-validation.md.",
+             f"local {name} = {{}}", "for _, spellID in ipairs({"]
     for start in range(0, len(verified), 12):
         lines.append("    " + ", ".join(map(str, verified[start:start + 12])) + ",")
-    lines.extend(["}) do", "    verified70938[spellID] = true", "end",
-                  "addon.Verified70938 = verified70938", END_MARKER])
+    lines.extend(["}) do", f"    {name}[spellID] = true", "end",
+                  f"addon.Verified{build} = {name}", end_marker])
     return "\n".join(lines)
 
 

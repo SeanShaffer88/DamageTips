@@ -38,7 +38,7 @@ local function ReadModelBuild()
         interface = nil
     end
     local modelBuild
-    if version == "1.60.1" and interface == 16001 and (build == "70888" or build == "70938") then
+    if version == "1.60.1" and interface == 16001 and (build == "70888" or build == "70938" or build == "71346") then
         modelBuild = build
     end
     return modelBuild, version, build, interface
@@ -47,6 +47,8 @@ end
 local function IsModelVerified(modelBuild, spellID)
     return modelBuild == "70888" or (modelBuild == "70938"
         and addon.Verified70938 and addon.Verified70938[spellID] == true)
+        or (modelBuild == "71346"
+        and addon.Verified71346 and addon.Verified71346[spellID] == true)
 end
 
 function Estimates.GetSpellModel(spellID)
