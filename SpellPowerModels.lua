@@ -162,3 +162,18 @@ for _, spellID in ipairs({
 end
 addon.Verified70938 = verified70938
 -- END GENERATED 70938 ALLOWLIST
+
+-- BEGIN GENERATED 71346 ALLOWLIST
+-- Reproduce with tools/validate_forever_71346_models.py. See docs/forever-71346-validation.md.
+local verified71346 = {}
+for _, spellID in ipairs({
+    116, 133, 143, 145, 205, 837, 2054, 2055, 2060, 2061, 3140, 5143,
+    5144, 5145, 5185, 5186, 5187, 5188, 5189, 6063, 6064, 6778, 7322, 8400,
+    8401, 8402, 8406, 8407, 8408, 8416, 8417, 8903, 9472, 9473, 9474, 9758,
+    9888, 9889, 10148, 10149, 10150, 10151, 10179, 10180, 10181, 10211, 10212, 10915,
+    10916, 10917, 10963, 10964, 10965, 25297, 25304, 25306, 25314, 25345,
+}) do
+    verified71346[spellID] = true
+end
+addon.Verified71346 = verified71346
+-- END GENERATED 71346 ALLOWLIST

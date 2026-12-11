@@ -1410,6 +1410,28 @@ for id, model in pairs(namespace.SpellPowerModels) do
     expect(estimates.GetSpellModel(id) == ((verified70938 and verified70938[id] == true) and model or nil),
         "production 70938 gate matches its explicit coverage for ID " .. id)
 end
+do
+    buildNumber = "71346"
+    local status, _, _, _, count = estimates.GetModelBuildStatus()
+    expect(status == "verified" and count == 58, "71346 reports only the reviewed rank count")
+    check70938Output(2061, directHealText, "+100 healing power", "Expected HPS")
+    check70938Output(116, frostboltText, "+100 Frost spell power")
+    check70938Output(133, "Hurls a fiery ball that causes 100 Fire damage and an additional 20 Fire damage over 4 sec.",
+        "+100 Fire spell power", "Expected DPS")
+    for _, id in ipairs({2136, 403, 3044, 15407, 2912, 5176, 408120, 635}) do
+        expect(estimates.GetSpellModel(id) == nil, "71346 keeps unverified ranks disabled")
+    end
+    periodicHover(2136, fireBlast)
+    expect(has("DPS:") and not has("+100") and not has("Expected DPS"), "71346 preserves basic output for held ranks")
+    buildNumber = 71346
+    expect(estimates.GetSpellModel(133) ~= nil, "71346 accepts a numeric build from the client")
+    buildInterface = 16002
+    expect(estimates.GetSpellModel(133) == nil, "71346 rejects the wrong Interface")
+    buildVersion, buildInterface = "1.60.2", 16001
+    expect(estimates.GetSpellModel(133) == nil, "71346 rejects the wrong client version")
+    buildVersion, buildNumber = "1.60.1", "71347"
+    expect(estimates.GetSpellModel(133) == nil, "a later unverified build cannot use a 71346 rank")
+end
 buildNumber = "70888"
 for id, model in pairs(namespace.SpellPowerModels) do
     expect(estimates.GetSpellModel(id) == model, "70888 retains its original model for ID " .. id)

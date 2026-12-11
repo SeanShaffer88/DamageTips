@@ -14,6 +14,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "docs" / "certification-v1.json"
+BUILDS = ("70888", "70938", "71346")
 SOURCES = (
     "SpellPowerModels.lua", "SpellModifiers.lua", "SpellEstimates.lua", "DamageTips.lua",
     "tools/validate_forever_models.py", "tools/validate_forever_combat_log.py",
@@ -21,6 +22,7 @@ SOURCES = (
     "docs/forever-70938-validation.md", "docs/wild-growth-70938-validation.md",
     "docs/forever-combat-log-validator.md", "docs/held-tooltip-inputs.md",
     "docs/german-parser.md", "tests/german.lua",
+    "tools/validate_forever_71346_models.py", "docs/forever-71346-validation.md",
 )
 PROBE = r'''
 local root = arg[1]
@@ -28,7 +30,7 @@ local a = {}
 for _, name in ipairs({"SpellPowerModels", "SpellModifiers", "SpellEstimates"}) do
     assert(loadfile(root .. "/" .. name .. ".lua"))("DamageTips", a)
 end
-for _, build in ipairs({"70888", "70938"}) do
+for _, build in ipairs({"70888", "70938", "71346"}) do
     GetBuildInfo = function() return "1.60.1", build, "", 16001 end
     local ids = {}
     for id in pairs(a.SpellPowerModels) do ids[id] = true end
@@ -39,7 +41,8 @@ for _, build in ipairs({"70888", "70938"}) do
     end
     assert(a.SpellEstimates.GetSpellModel(999999999) == nil, "unknown spell enabled")
 end
-for _, tuple in ipairs({{"1.60.1", "70939", 16001}, {"1.60.2", "70938", 16001}, {"1.60.1", "70938", 16002}}) do
+for _, tuple in ipairs({{"1.60.1", "70939", 16001}, {"1.60.2", "70938", 16001}, {"1.60.1", "70938", 16002},
+    {"1.60.1", "71347", 16001}, {"1.60.2", "71346", 16001}, {"1.60.1", "71346", 16002}}) do
     GetBuildInfo = function() return tuple[1], tuple[2], "", tuple[3] end
     for id in pairs(a.SpellPowerModels) do assert(a.SpellEstimates.GetSpellModel(id) == nil, "unknown build enabled") end
     for id in pairs(a.SpellPowerModels70938) do assert(a.SpellEstimates.GetSpellModel(id) == nil, "unknown build enabled") end
@@ -54,7 +57,7 @@ def digest(path):
 def coverage(lua, root=ROOT):
     result = subprocess.run([lua, "-", str(root)], input=PROBE, text=True,
                             capture_output=True, check=True, timeout=30)
-    builds = {"70888": [], "70938": []}
+    builds = {build: [] for build in BUILDS}
     for line in result.stdout.splitlines():
         build, spell, mode = line.split(",")
         builds[build].append({"spellID": int(spell), "mode": mode})
@@ -90,7 +93,7 @@ def validate(data, actual, root=ROOT):
         raise ValueError("unsupported certification schema/hash format")
     if data.get("builds") != [
         {"version": "1.60.1", "build": b, "interface": 16001, "ranks": actual[b]}
-        for b in ("70888", "70938")
+        for b in BUILDS
     ]:
         raise ValueError("exact-build rank coverage differs from runtime authority")
     if data.get("corpusHashes") != fingerprints(root):
@@ -114,6 +117,11 @@ EVIDENCE = {
     "additional70938Models": {
         "records": ["docs/wild-growth-70938-validation.md", "docs/forever-combat-log-validator.md"],
         "captureStatus": "capture procedure and synthetic validator fixtures; no new live capture certification",
+    },
+    "candidate71346Models": {
+        "record": "docs/forever-71346-validation.md",
+        "status": "exact client-data comparison and Lua mocks; no in-game capture",
+        "replay": "tools/validate_forever_71346_models.py --lua LUA --baseline DIR70938 --live DIR71346 --check",
     },
     "parser": {
         "locales": ["enUS", "enGB", "deDE"],
@@ -158,7 +166,7 @@ def main():
     if args.write:
         data = {"schemaVersion": 1, "hashFormat": "sha256-text-lf",
                 "builds": [{"version": "1.60.1", "build": b, "interface": 16001, "ranks": actual[b]}
-                           for b in ("70888", "70938")],
+                           for b in BUILDS],
                 "sourceHashes": {name: digest(ROOT / name) for name in SOURCES},
                 "corpusHashes": fingerprints(), "evidence": EVIDENCE}
         MANIFEST.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
