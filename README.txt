@@ -27,9 +27,10 @@ sustain estimates, caster spell stats, power scaling and expected output.
 Time basis for DPS: the longest of cast time, the spell's global cooldown,
 its base cooldown and any damage-over-time duration.
 
-Built for World of Warcraft: Forever, Interface 16001. Build 70938 coverage
-is limited to ranks verified against client data. Local Lua mocks test model
-selection and estimate output.
+Built for World of Warcraft: Forever, Interface 16001. Builds 70938 and 71346
+show estimates only for ranks checked against client data. For build 71346,
+58 ranks show scaling and 47 show expected damage or healing. The automated
+checks do not replace an in-game test.
 
 Installation
 ------------
@@ -101,8 +102,8 @@ Notes
 -----
 * Power scaling and expected output use exact spell-rank lists for WoW
   Forever 1.60.1 (Interface 16001). Build 70888 retains its original model
-  list. Build 70938 enables only spell ranks individually verified for that
-  build. On unverified builds, the scaling and expected lines are hidden.
+  list. Builds 70938 and 71346 enable only individually checked ranks.
+  On unverified builds, the scaling and expected lines are hidden.
   Both options start off. Use /dtips status to check the detected build,
   verified spell ID count and current settings. Base tooltip metrics can
   still appear when the client provides readable data.

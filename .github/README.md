@@ -8,7 +8,7 @@ Add damage, healing, and mana details to spell tooltips in WoW: Forever.
 
 Download the current add-on ZIP. Advanced estimates depend on a supported game build; basic tooltip details remain available when those estimates are switched off.
 
-[Download the add-on ZIP](https://github.com/SeanShaffer88/DamageTips/releases/download/v1.6.6/DamageTips-1.6.6.zip) · [Release notes](https://github.com/SeanShaffer88/DamageTips/releases/tag/v1.6.6)
+[Download the add-on ZIP](https://github.com/SeanShaffer88/DamageTips/releases/latest)
 
 DamageTips adds DPS, HPS, absorb amounts, and mana costs to action bar and spellbook tooltips in **World of Warcraft: Forever**. It can also show damage or healing per mana, compare spell ranks, and estimate how many casts your current mana can sustain.
 
@@ -35,7 +35,7 @@ DamageTips adds DPS, HPS, absorb amounts, and mana costs to action bar and spell
 
 ## Screenshots
 
-Click either screenshot to view it at full size.
+Click either screenshot to view it at full size. These examples are from an earlier build.
 
 <table>
   <thead>
@@ -60,9 +60,9 @@ Click either screenshot to view it at full size.
 
 ## Compatibility
 
-DamageTips targets WoW Forever 1.60.1 (Interface 16001). **Spell and attack power scaling** and **Expected DPS and HPS** are off by default and appear only for supported spell ranks on builds **70888** and **70938**. Turn them on in **Lines**.
+DamageTips targets WoW Forever 1.60.1 (Interface 16001). **Spell and attack power scaling** and **Expected DPS and HPS** are off by default and appear only for supported ranks on builds **70888**, **70938**, and **71346**. Turn them on in **Lines**. Build 71346 supports power scaling for 58 ranks and expected damage or healing for 47.
 
-DamageTips parses spell amounts from English descriptions. On other locales, information supplied by the game, such as mana cost, can still appear when available.
+DamageTips reads English and common German spell descriptions. In other languages, it can still show readable information from the game, such as mana cost.
 
 </details>
 
