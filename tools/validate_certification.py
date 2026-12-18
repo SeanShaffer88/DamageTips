@@ -14,7 +14,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "docs" / "certification-v1.json"
-BUILDS = ("70888", "70938", "71346")
+BUILDS = ("70888", "70938", "71346", "71542")
 SOURCES = (
     "SpellPowerModels.lua", "SpellModifiers.lua", "SpellEstimates.lua", "DamageTips.lua",
     "tools/validate_forever_models.py", "tools/validate_forever_combat_log.py",
@@ -23,6 +23,7 @@ SOURCES = (
     "docs/forever-combat-log-validator.md", "docs/held-tooltip-inputs.md",
     "docs/german-parser.md", "tests/german.lua",
     "tools/validate_forever_71346_models.py", "docs/forever-71346-validation.md",
+    "tools/validate_forever_71542_models.py", "docs/forever-71542-validation.md",
 )
 PROBE = r'''
 local root = arg[1]
@@ -30,7 +31,7 @@ local a = {}
 for _, name in ipairs({"SpellPowerModels", "SpellModifiers", "SpellEstimates"}) do
     assert(loadfile(root .. "/" .. name .. ".lua"))("DamageTips", a)
 end
-for _, build in ipairs({"70888", "70938", "71346"}) do
+for _, build in ipairs({"70888", "70938", "71346", "71542"}) do
     GetBuildInfo = function() return "1.60.1", build, "", 16001 end
     local ids = {}
     for id in pairs(a.SpellPowerModels) do ids[id] = true end
@@ -117,6 +118,11 @@ EVIDENCE = {
     "additional70938Models": {
         "records": ["docs/wild-growth-70938-validation.md", "docs/forever-combat-log-validator.md"],
         "captureStatus": "capture procedure and synthetic validator fixtures; no new live capture certification",
+    },
+    "candidate71542Models": {
+        "record": "docs/forever-71542-validation.md",
+        "status": "exact client-data comparison and Lua mocks; no in-game capture",
+        "replay": "tools/validate_forever_71542_models.py --lua LUA --baseline DIR70938 --live DIR71542 --check",
     },
     "candidate71346Models": {
         "record": "docs/forever-71346-validation.md",
