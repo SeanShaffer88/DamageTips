@@ -184,7 +184,7 @@ Notes
 * Forever follows Midnight's "secret value" rules. DamageTips reads the
   public spell description, or typed spell-description lines from the
   tooltip when needed. Restricted descriptions are skipped.
-* Spell amounts are parsed on English clients only. On other locales,
+* Spell amounts are parsed on English and German clients. On other locales,
   API-backed information such as mana cost can still appear. The old
   DamageTipsPatterns global is no longer used.
 * The basic DPS line requires a damage amount or range in the spell text.
