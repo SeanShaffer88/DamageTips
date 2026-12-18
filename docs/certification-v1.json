@@ -2034,16 +2034,759 @@
           "mode": "spell"
         }
       ]
+    },
+    {
+      "version": "1.60.1",
+      "build": "71542",
+      "interface": 16001,
+      "ranks": [
+        {
+          "spellID": 116,
+          "mode": "scaling-only"
+        },
+        {
+          "spellID": 133,
+          "mode": "spell"
+        },
+        {
+          "spellID": 139,
+          "mode": "healing"
+        },
+        {
+          "spellID": 143,
+          "mode": "spell"
+        },
+        {
+          "spellID": 145,
+          "mode": "spell"
+        },
+        {
+          "spellID": 172,
+          "mode": "spell"
+        },
+        {
+          "spellID": 205,
+          "mode": "scaling-only"
+        },
+        {
+          "spellID": 331,
+          "mode": "healing"
+        },
+        {
+          "spellID": 332,
+          "mode": "healing"
+        },
+        {
+          "spellID": 348,
+          "mode": "spell"
+        },
+        {
+          "spellID": 547,
+          "mode": "healing"
+        },
+        {
+          "spellID": 589,
+          "mode": "spell"
+        },
+        {
+          "spellID": 594,
+          "mode": "spell"
+        },
+        {
+          "spellID": 686,
+          "mode": "spell"
+        },
+        {
+          "spellID": 695,
+          "mode": "spell"
+        },
+        {
+          "spellID": 705,
+          "mode": "spell"
+        },
+        {
+          "spellID": 707,
+          "mode": "spell"
+        },
+        {
+          "spellID": 774,
+          "mode": "healing"
+        },
+        {
+          "spellID": 837,
+          "mode": "scaling-only"
+        },
+        {
+          "spellID": 913,
+          "mode": "healing"
+        },
+        {
+          "spellID": 939,
+          "mode": "healing"
+        },
+        {
+          "spellID": 959,
+          "mode": "healing"
+        },
+        {
+          "spellID": 970,
+          "mode": "spell"
+        },
+        {
+          "spellID": 992,
+          "mode": "spell"
+        },
+        {
+          "spellID": 1058,
+          "mode": "healing"
+        },
+        {
+          "spellID": 1088,
+          "mode": "spell"
+        },
+        {
+          "spellID": 1094,
+          "mode": "spell"
+        },
+        {
+          "spellID": 1106,
+          "mode": "spell"
+        },
+        {
+          "spellID": 1430,
+          "mode": "healing"
+        },
+        {
+          "spellID": 1978,
+          "mode": "scaling-only"
+        },
+        {
+          "spellID": 2054,
+          "mode": "healing"
+        },
+        {
+          "spellID": 2055,
+          "mode": "healing"
+        },
+        {
+          "spellID": 2060,
+          "mode": "healing"
+        },
+        {
+          "spellID": 2061,
+          "mode": "healing"
+        },
+        {
+          "spellID": 2090,
+          "mode": "healing"
+        },
+        {
+          "spellID": 2091,
+          "mode": "healing"
+        },
+        {
+          "spellID": 2767,
+          "mode": "spell"
+        },
+        {
+          "spellID": 2912,
+          "mode": "spell"
+        },
+        {
+          "spellID": 2941,
+          "mode": "spell"
+        },
+        {
+          "spellID": 3140,
+          "mode": "spell"
+        },
+        {
+          "spellID": 3627,
+          "mode": "healing"
+        },
+        {
+          "spellID": 5143,
+          "mode": "spell"
+        },
+        {
+          "spellID": 5144,
+          "mode": "spell"
+        },
+        {
+          "spellID": 5145,
+          "mode": "spell"
+        },
+        {
+          "spellID": 5176,
+          "mode": "spell"
+        },
+        {
+          "spellID": 5177,
+          "mode": "spell"
+        },
+        {
+          "spellID": 5178,
+          "mode": "spell"
+        },
+        {
+          "spellID": 5179,
+          "mode": "spell"
+        },
+        {
+          "spellID": 5180,
+          "mode": "spell"
+        },
+        {
+          "spellID": 5185,
+          "mode": "healing"
+        },
+        {
+          "spellID": 5186,
+          "mode": "healing"
+        },
+        {
+          "spellID": 5187,
+          "mode": "healing"
+        },
+        {
+          "spellID": 5188,
+          "mode": "healing"
+        },
+        {
+          "spellID": 5189,
+          "mode": "healing"
+        },
+        {
+          "spellID": 6063,
+          "mode": "healing"
+        },
+        {
+          "spellID": 6064,
+          "mode": "healing"
+        },
+        {
+          "spellID": 6074,
+          "mode": "healing"
+        },
+        {
+          "spellID": 6075,
+          "mode": "healing"
+        },
+        {
+          "spellID": 6076,
+          "mode": "healing"
+        },
+        {
+          "spellID": 6077,
+          "mode": "healing"
+        },
+        {
+          "spellID": 6078,
+          "mode": "healing"
+        },
+        {
+          "spellID": 6222,
+          "mode": "spell"
+        },
+        {
+          "spellID": 6223,
+          "mode": "spell"
+        },
+        {
+          "spellID": 6778,
+          "mode": "healing"
+        },
+        {
+          "spellID": 6780,
+          "mode": "spell"
+        },
+        {
+          "spellID": 7322,
+          "mode": "scaling-only"
+        },
+        {
+          "spellID": 7641,
+          "mode": "spell"
+        },
+        {
+          "spellID": 7648,
+          "mode": "spell"
+        },
+        {
+          "spellID": 8005,
+          "mode": "healing"
+        },
+        {
+          "spellID": 8400,
+          "mode": "spell"
+        },
+        {
+          "spellID": 8401,
+          "mode": "spell"
+        },
+        {
+          "spellID": 8402,
+          "mode": "spell"
+        },
+        {
+          "spellID": 8406,
+          "mode": "scaling-only"
+        },
+        {
+          "spellID": 8407,
+          "mode": "scaling-only"
+        },
+        {
+          "spellID": 8408,
+          "mode": "scaling-only"
+        },
+        {
+          "spellID": 8416,
+          "mode": "spell"
+        },
+        {
+          "spellID": 8417,
+          "mode": "spell"
+        },
+        {
+          "spellID": 8903,
+          "mode": "healing"
+        },
+        {
+          "spellID": 8905,
+          "mode": "spell"
+        },
+        {
+          "spellID": 8910,
+          "mode": "healing"
+        },
+        {
+          "spellID": 8921,
+          "mode": "spell"
+        },
+        {
+          "spellID": 8924,
+          "mode": "spell"
+        },
+        {
+          "spellID": 8925,
+          "mode": "spell"
+        },
+        {
+          "spellID": 8926,
+          "mode": "spell"
+        },
+        {
+          "spellID": 8927,
+          "mode": "spell"
+        },
+        {
+          "spellID": 8928,
+          "mode": "spell"
+        },
+        {
+          "spellID": 8929,
+          "mode": "spell"
+        },
+        {
+          "spellID": 8936,
+          "mode": "healing"
+        },
+        {
+          "spellID": 8938,
+          "mode": "healing"
+        },
+        {
+          "spellID": 8939,
+          "mode": "healing"
+        },
+        {
+          "spellID": 8940,
+          "mode": "healing"
+        },
+        {
+          "spellID": 8941,
+          "mode": "healing"
+        },
+        {
+          "spellID": 8949,
+          "mode": "spell"
+        },
+        {
+          "spellID": 8950,
+          "mode": "spell"
+        },
+        {
+          "spellID": 8951,
+          "mode": "spell"
+        },
+        {
+          "spellID": 9472,
+          "mode": "healing"
+        },
+        {
+          "spellID": 9473,
+          "mode": "healing"
+        },
+        {
+          "spellID": 9474,
+          "mode": "healing"
+        },
+        {
+          "spellID": 9750,
+          "mode": "healing"
+        },
+        {
+          "spellID": 9758,
+          "mode": "healing"
+        },
+        {
+          "spellID": 9833,
+          "mode": "spell"
+        },
+        {
+          "spellID": 9834,
+          "mode": "spell"
+        },
+        {
+          "spellID": 9835,
+          "mode": "spell"
+        },
+        {
+          "spellID": 9839,
+          "mode": "healing"
+        },
+        {
+          "spellID": 9840,
+          "mode": "healing"
+        },
+        {
+          "spellID": 9841,
+          "mode": "healing"
+        },
+        {
+          "spellID": 9856,
+          "mode": "healing"
+        },
+        {
+          "spellID": 9857,
+          "mode": "healing"
+        },
+        {
+          "spellID": 9858,
+          "mode": "healing"
+        },
+        {
+          "spellID": 9875,
+          "mode": "spell"
+        },
+        {
+          "spellID": 9876,
+          "mode": "spell"
+        },
+        {
+          "spellID": 9888,
+          "mode": "healing"
+        },
+        {
+          "spellID": 9889,
+          "mode": "healing"
+        },
+        {
+          "spellID": 9912,
+          "mode": "spell"
+        },
+        {
+          "spellID": 10148,
+          "mode": "spell"
+        },
+        {
+          "spellID": 10149,
+          "mode": "spell"
+        },
+        {
+          "spellID": 10150,
+          "mode": "spell"
+        },
+        {
+          "spellID": 10151,
+          "mode": "spell"
+        },
+        {
+          "spellID": 10179,
+          "mode": "scaling-only"
+        },
+        {
+          "spellID": 10180,
+          "mode": "scaling-only"
+        },
+        {
+          "spellID": 10181,
+          "mode": "scaling-only"
+        },
+        {
+          "spellID": 10211,
+          "mode": "spell"
+        },
+        {
+          "spellID": 10212,
+          "mode": "spell"
+        },
+        {
+          "spellID": 10395,
+          "mode": "healing"
+        },
+        {
+          "spellID": 10396,
+          "mode": "healing"
+        },
+        {
+          "spellID": 10892,
+          "mode": "spell"
+        },
+        {
+          "spellID": 10893,
+          "mode": "spell"
+        },
+        {
+          "spellID": 10894,
+          "mode": "spell"
+        },
+        {
+          "spellID": 10915,
+          "mode": "healing"
+        },
+        {
+          "spellID": 10916,
+          "mode": "healing"
+        },
+        {
+          "spellID": 10917,
+          "mode": "healing"
+        },
+        {
+          "spellID": 10927,
+          "mode": "healing"
+        },
+        {
+          "spellID": 10928,
+          "mode": "healing"
+        },
+        {
+          "spellID": 10929,
+          "mode": "healing"
+        },
+        {
+          "spellID": 10963,
+          "mode": "healing"
+        },
+        {
+          "spellID": 10964,
+          "mode": "healing"
+        },
+        {
+          "spellID": 10965,
+          "mode": "healing"
+        },
+        {
+          "spellID": 11659,
+          "mode": "spell"
+        },
+        {
+          "spellID": 11660,
+          "mode": "spell"
+        },
+        {
+          "spellID": 11661,
+          "mode": "spell"
+        },
+        {
+          "spellID": 11665,
+          "mode": "spell"
+        },
+        {
+          "spellID": 11667,
+          "mode": "spell"
+        },
+        {
+          "spellID": 11668,
+          "mode": "spell"
+        },
+        {
+          "spellID": 11671,
+          "mode": "spell"
+        },
+        {
+          "spellID": 11672,
+          "mode": "spell"
+        },
+        {
+          "spellID": 13549,
+          "mode": "scaling-only"
+        },
+        {
+          "spellID": 13550,
+          "mode": "scaling-only"
+        },
+        {
+          "spellID": 13551,
+          "mode": "scaling-only"
+        },
+        {
+          "spellID": 13552,
+          "mode": "scaling-only"
+        },
+        {
+          "spellID": 13553,
+          "mode": "scaling-only"
+        },
+        {
+          "spellID": 13554,
+          "mode": "scaling-only"
+        },
+        {
+          "spellID": 13555,
+          "mode": "scaling-only"
+        },
+        {
+          "spellID": 14914,
+          "mode": "spell"
+        },
+        {
+          "spellID": 15261,
+          "mode": "spell"
+        },
+        {
+          "spellID": 15262,
+          "mode": "spell"
+        },
+        {
+          "spellID": 15263,
+          "mode": "spell"
+        },
+        {
+          "spellID": 15264,
+          "mode": "spell"
+        },
+        {
+          "spellID": 15265,
+          "mode": "spell"
+        },
+        {
+          "spellID": 15266,
+          "mode": "spell"
+        },
+        {
+          "spellID": 15267,
+          "mode": "spell"
+        },
+        {
+          "spellID": 15407,
+          "mode": "spell"
+        },
+        {
+          "spellID": 17311,
+          "mode": "spell"
+        },
+        {
+          "spellID": 17312,
+          "mode": "spell"
+        },
+        {
+          "spellID": 17313,
+          "mode": "spell"
+        },
+        {
+          "spellID": 17314,
+          "mode": "spell"
+        },
+        {
+          "spellID": 18807,
+          "mode": "spell"
+        },
+        {
+          "spellID": 23881,
+          "mode": "landed"
+        },
+        {
+          "spellID": 23892,
+          "mode": "landed"
+        },
+        {
+          "spellID": 23893,
+          "mode": "landed"
+        },
+        {
+          "spellID": 23894,
+          "mode": "landed"
+        },
+        {
+          "spellID": 25295,
+          "mode": "scaling-only"
+        },
+        {
+          "spellID": 25297,
+          "mode": "healing"
+        },
+        {
+          "spellID": 25298,
+          "mode": "spell"
+        },
+        {
+          "spellID": 25299,
+          "mode": "healing"
+        },
+        {
+          "spellID": 25304,
+          "mode": "scaling-only"
+        },
+        {
+          "spellID": 25306,
+          "mode": "spell"
+        },
+        {
+          "spellID": 25307,
+          "mode": "spell"
+        },
+        {
+          "spellID": 25309,
+          "mode": "spell"
+        },
+        {
+          "spellID": 25311,
+          "mode": "spell"
+        },
+        {
+          "spellID": 25314,
+          "mode": "healing"
+        },
+        {
+          "spellID": 25315,
+          "mode": "healing"
+        },
+        {
+          "spellID": 25345,
+          "mode": "spell"
+        },
+        {
+          "spellID": 25357,
+          "mode": "healing"
+        },
+        {
+          "spellID": 429151,
+          "mode": "scaling-only"
+        }
+      ]
     }
   ],
   "sourceHashes": {
-    "SpellPowerModels.lua": "08c65fcf674ef4a9eaf3fcb9fa8120e83fd2b9978abd1faf76a5e2917dd8a57d",
+    "SpellPowerModels.lua": "57eeb0e9f21ee7694b2c273bc397872cb7b1e410c105a1872d1af07815aee4ed",
     "SpellModifiers.lua": "d5e86abb3674003dc88ad07d701ddb7c6336511fde9e2d0f30ac3fb60ccb5611",
     "SpellEstimates.lua": "5c683c636a809a941914e35875eea50e99b6f01f11a6091ece1a52879563d362",
     "DamageTips.lua": "22a80fafd57dab4c4f7f56398496e4e5c091228fde7ad0277af16279066cacbb",
     "tools/validate_forever_models.py": "3f7e2d473560b89f8e9baa65ac5bed7b5adf05506d476acb88de265874e16990",
     "tools/validate_forever_combat_log.py": "85299efe370d5b4939c04cf8aa447f321e7853c200b9aa1c5c06eb6277fb5612",
-    "tools/validate_certification.py": "a1255fb0ad383e28de442b0b4e163b6efbd3e4c1fb27e2f07d45202aa2a7ad5e",
+    "tools/validate_certification.py": "46bb2c0307e84934282a7d331c4a125fa78a8b497824a348b69efb3371ed8fbe",
     "docs/forever-70938-validation.md": "4bc56001b62e91299c47e7fde06d7b50096920c1abd93cb7d3a2f8c75ecacc22",
     "docs/wild-growth-70938-validation.md": "f666e90ffd60d5413c31ffeb68a4c995f5301e18ce48c369f841c4ae1a43667b",
     "docs/forever-combat-log-validator.md": "a488ebf6fd7690c1214a1895adaec5c7da3110b0a2d9def95af2f9d430ebfc94",
@@ -2051,7 +2794,9 @@
     "docs/german-parser.md": "e7d4399ae2e33c0f96aee64352bd62d7778326822afee12f8b1c608a9bee790a",
     "tests/german.lua": "410a32414c844bb504ccf42c99e3c2ce347b8f797666ade886b0a31963450e70",
     "tools/validate_forever_71346_models.py": "20cb2ee3cba3332d0172d7ee3a270282b6ce7e588b7467a600e2f773ee8d05c0",
-    "docs/forever-71346-validation.md": "9ba46afae8d4103f6f620dc4cccd89eec221e19bf0cc2f60f6d1a040b0b8fe13"
+    "docs/forever-71346-validation.md": "9ba46afae8d4103f6f620dc4cccd89eec221e19bf0cc2f60f6d1a040b0b8fe13",
+    "tools/validate_forever_71542_models.py": "99c1fbfcf79de76675068fe2467f27aca88b587c07f50f58af8dde9bd65c9078",
+    "docs/forever-71542-validation.md": "4742178fddc0427ce051055f3a940249726c81fc8951ca9e449665e1631b3eb7"
   },
   "corpusHashes": {
     "70888": {
@@ -2119,6 +2864,11 @@
         "docs/forever-combat-log-validator.md"
       ],
       "captureStatus": "capture procedure and synthetic validator fixtures; no new live capture certification"
+    },
+    "candidate71542Models": {
+      "record": "docs/forever-71542-validation.md",
+      "status": "exact client-data comparison and Lua mocks; no in-game capture",
+      "replay": "tools/validate_forever_71542_models.py --lua LUA --baseline DIR70938 --live DIR71542 --check"
     },
     "candidate71346Models": {
       "record": "docs/forever-71346-validation.md",
