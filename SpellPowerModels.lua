@@ -4,6 +4,66 @@ local _, addon = ...
 local models = {}
 addon.SpellPowerModels = models
 
+----------------------------------------------------------------------
+-- Exact-build trust gate: the single source for all build gating.
+--
+-- ModelBuilds lists the client builds whose spell data was checked
+-- against exact client exports with the tools in tools/ (see the
+-- docs/forever-*-validation.md records). Never add a build just
+-- because it is the current build: an unlisted build keeps the basic
+-- tooltip path. NativeRefreshBuilds is a separate, smaller gate:
+-- held-tooltip replay was verified only on 70938
+-- (docs/held-tooltip-inputs.md), and the 71346 model check explicitly
+-- did not cover it, so 71346 is not listed there.
+----------------------------------------------------------------------
+local BuildGate = {}
+addon.BuildGate = BuildGate
+BuildGate.ModelBuilds = { ["70888"] = true, ["70938"] = true, ["71346"] = true }
+BuildGate.NativeRefreshBuilds = { ["70938"] = true }
+
+local IsSecretValue = issecretvalue or function() return false end
+
+local function IsFiniteNumber(value)
+    return not IsSecretValue(value) and type(value) == "number"
+        and value > -math.huge and value < math.huge
+end
+
+-- Normalized GetBuildInfo values; each field is nil when unreadable.
+function BuildGate.ReadBuildInfo()
+    if not GetBuildInfo then return nil, nil, nil end
+    local ok, version, build, _, interface = pcall(GetBuildInfo)
+    if not ok then return nil, nil, nil end
+    if IsSecretValue(version) or type(version) ~= "string" or not version:match("^%d+%.%d+%.%d+$") then
+        version = nil
+    end
+    -- GetBuildInfo normally returns a string build number.
+    if IsFiniteNumber(build) and build > 0 and build == math.floor(build) then
+        build = tostring(build)
+    elseif IsSecretValue(build) or type(build) ~= "string" or not build:match("^%d+$") then
+        build = nil
+    end
+    if not IsFiniteNumber(interface) or interface <= 0 or interface ~= math.floor(interface) then
+        interface = nil
+    end
+    return version, build, interface
+end
+
+-- The verified model build for this client, or nil.
+function BuildGate.ModelBuild()
+    local version, build, interface = BuildGate.ReadBuildInfo()
+    if version == "1.60.1" and interface == 16001 and build
+        and BuildGate.ModelBuilds[build] then
+        return build
+    end
+    return nil
+end
+
+function BuildGate.IsNativeRefreshBuild()
+    local version, build, interface = BuildGate.ReadBuildInfo()
+    return version == "1.60.1" and interface == 16001 and build ~= nil
+        and BuildGate.NativeRefreshBuilds[build] == true
+end
+
 local function AddRanks(model, ...)
     for _, spellID in ipairs({ ... }) do
         models[spellID] = model

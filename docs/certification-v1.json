@@ -2037,10 +2037,10 @@
     }
   ],
   "sourceHashes": {
-    "SpellPowerModels.lua": "34a49d608af4e1d7f3400109305fb8a849e6aa380c1da3e2b5f5e71fe7a2f492",
-    "SpellModifiers.lua": "46d3efccffe3e05273f5244ecb4cce288ab314a47034e81d62b831b36e40455b",
-    "SpellEstimates.lua": "0ca2fdf809b8cdafe17711c426f3dccfff32c620e90356737520e1211bfd2c6e",
-    "DamageTips.lua": "61845652aaf5d28408bb5c85523a7a9855e7b0521d3d12db2c8100cb0a7c08d4",
+    "SpellPowerModels.lua": "08c65fcf674ef4a9eaf3fcb9fa8120e83fd2b9978abd1faf76a5e2917dd8a57d",
+    "SpellModifiers.lua": "d5e86abb3674003dc88ad07d701ddb7c6336511fde9e2d0f30ac3fb60ccb5611",
+    "SpellEstimates.lua": "5c683c636a809a941914e35875eea50e99b6f01f11a6091ece1a52879563d362",
+    "DamageTips.lua": "22a80fafd57dab4c4f7f56398496e4e5c091228fde7ad0277af16279066cacbb",
     "tools/validate_forever_models.py": "3f7e2d473560b89f8e9baa65ac5bed7b5adf05506d476acb88de265874e16990",
     "tools/validate_forever_combat_log.py": "85299efe370d5b4939c04cf8aa447f321e7853c200b9aa1c5c06eb6277fb5612",
     "tools/validate_certification.py": "a1255fb0ad383e28de442b0b4e163b6efbd3e4c1fb27e2f07d45202aa2a7ad5e",

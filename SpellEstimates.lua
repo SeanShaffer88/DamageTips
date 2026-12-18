@@ -22,33 +22,16 @@ local function IsNonnegative(value)
 end
 
 local function ReadModelBuild()
-    if not GetBuildInfo then return end
-    local ok, version, build, _, interface = pcall(GetBuildInfo)
-    if not ok then return end
-    if IsSecret(version) or type(version) ~= "string" or not version:match("^%d+%.%d+%.%d+$") then
-        version = nil
-    end
-    -- GetBuildInfo normally returns a string build number.
-    if IsFinite(build) and build > 0 and build == math.floor(build) then
-        build = tostring(build)
-    elseif IsSecret(build) or type(build) ~= "string" or not build:match("^%d+$") then
-        build = nil
-    end
-    if not IsFinite(interface) or interface <= 0 or interface ~= math.floor(interface) then
-        interface = nil
-    end
-    local modelBuild
-    if version == "1.60.1" and interface == 16001 and (build == "70888" or build == "70938" or build == "71346") then
-        modelBuild = build
-    end
-    return modelBuild, version, build, interface
+    local version, build, interface = addon.BuildGate.ReadBuildInfo()
+    return addon.BuildGate.ModelBuild(), version, build, interface
 end
 
 local function IsModelVerified(modelBuild, spellID)
-    return modelBuild == "70888" or (modelBuild == "70938"
-        and addon.Verified70938 and addon.Verified70938[spellID] == true)
-        or (modelBuild == "71346"
-        and addon.Verified71346 and addon.Verified71346[spellID] == true)
+    if not modelBuild then return false end
+    -- 70888 is the nominal baseline: every model was captured on it.
+    if modelBuild == "70888" then return true end
+    local allowlist = addon["Verified" .. modelBuild]
+    return allowlist ~= nil and allowlist[spellID] == true
 end
 
 function Estimates.GetSpellModel(spellID)
@@ -56,6 +39,7 @@ function Estimates.GetSpellModel(spellID)
     local model, buildOnlyModel = MODELS[spellID], MODELS_70938[spellID]
     if not model and not buildOnlyModel then return nil end
     local modelBuild = ReadModelBuild()
+    -- SpellPowerModels70938 holds models captured only on 70938.
     if modelBuild == "70938" and buildOnlyModel then
         return buildOnlyModel
     end

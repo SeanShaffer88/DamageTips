@@ -1,3 +1,19 @@
+1.6.8
+- Keep spell models off on WoW Forever build 71427. Its spell data has
+  not been checked against exact client exports yet, so 71427 keeps the
+  basic tooltip path until that check is done.
+- Gate all build-specific data from one shared build list. Talent, aura
+  and curse modifiers now apply only on verified builds.
+- Show the first occurrence of each distinct tooltip error instead of
+  only the first error of the session.
+- Restore a spell's data-request budget after a successful load and
+  when entering the world.
+- Coalesce parse-cache rebuilds during heavy aura change instead of
+  clearing the whole cache for every aura event.
+- State the real locale support: English and German spell text, with
+  API-backed lines only on other locales.
+- Offline checks passed. Not tested in-game.
+
 1.6.7
 - Show power scaling for 58 spell ranks on WoW Forever build 71346.
 - Show expected damage or healing for 47 of these ranks.

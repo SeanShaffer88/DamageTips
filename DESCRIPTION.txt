@@ -32,6 +32,9 @@ separators, colours, font size and outline - with a live preview. Open it with
 
 Built for World of Warcraft: Forever (Interface 16001). Follows the
 client's secret-value rules, requests spell data it has not loaded yet, and
-validates its saved settings. English client only for now.
+validates its saved settings. Spell text is parsed on English
+(enUS, enGB) and German (deDE) clients. On other locales, only
+API-backed lines such as mana cost can appear. Addon output is
+always English.
 
 Free software, GPL-3.0-or-later. Author: Malikor.

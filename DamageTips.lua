@@ -634,13 +634,21 @@ local function ClearTooltipContext()
     cur.added, cur.processed = false, false
 end
 
-local errorShown = false
+local errorsShown, errorsShownCount = {}, 0
 local function RunTooltipHandler(handler, ...)
     local ok, err = pcall(handler, ...)
-    if not ok and not errorShown then
-        errorShown = true
-        Print("error (shown once): " .. tostring(err))
+    if ok then return end
+    -- Show the first occurrence of each distinct error. The set is
+    -- bounded; when it fills, it resets so later errors can show again.
+    local message = tostring(err)
+    if errorsShown[message] then return end
+    if errorsShownCount >= 16 then
+        wipe(errorsShown)
+        errorsShownCount = 0
     end
+    errorsShown[message] = true
+    errorsShownCount = errorsShownCount + 1
+    Print("error (shown once): " .. message)
 end
 
 local REQUEST_TIMEOUT, MAX_REQUEST_ATTEMPTS = 5, 3
@@ -650,10 +658,7 @@ local waiting = 0
 local dataFrame = CreateFrame("Frame")
 
 local function IsNativeRefreshBuild()
-    if not GetBuildInfo then return false end
-    local ok, version, build, _, interface = pcall(GetBuildInfo)
-    return ok and not IsSecret(version) and not IsSecret(build) and not IsSecret(interface)
-        and version == "1.60.1" and (build == "70938" or build == 70938) and interface == 16001
+    return addon.BuildGate ~= nil and addon.BuildGate.IsNativeRefreshBuild()
 end
 
 local function GetStockBookItem(owner)
@@ -753,6 +758,7 @@ local function FinishSpellRequest(spellID, attempt, success)
     if waiting == 0 then dataFrame:UnregisterEvent("SPELL_DATA_LOAD_RESULT") end
     attempt.retryAt = GetTime() + 2 ^ (attempt.count - 1)
     if success then
+        requests[spellID] = nil
         InvalidateSpellText(spellID)
         QueueTooltipRefresh(spellID, true)
     end
@@ -781,6 +787,7 @@ dataFrame:RegisterEvent("SPELL_TEXT_UPDATE")
 dataFrame:RegisterEvent("MODIFIER_STATE_CHANGED")
 dataFrame:RegisterEvent("PLAYER_TARGET_CHANGED")
 dataFrame:RegisterEvent("PLAYER_REGEN_ENABLED")
+dataFrame:RegisterEvent("PLAYER_ENTERING_WORLD")
 -- Exact 70938 event contracts are recorded in docs/held-tooltip-inputs.md.
 local playerInputEvents = { UNIT_STATS = true, UNIT_ATTACK_POWER = true,
     UNIT_RANGED_ATTACK_POWER = true, UNIT_SPELL_HASTE = true }
@@ -791,11 +798,22 @@ for event in pairs(globalInputEvents) do dataFrame:RegisterEvent(event) end
 dataFrame:RegisterEvent("UNIT_POWER_UPDATE")
 dataFrame:RegisterEvent("UNIT_MAXPOWER")
 dataFrame:RegisterEvent("UNIT_AURA")
+local lastAuraInvalidation = -1
 dataFrame:SetScript("OnEvent", function(_, event, spellID, success)
-    if globalInputEvents[event] or (playerInputEvents[event] and not IsSecret(spellID) and spellID == "player")
+    if event == "UNIT_AURA" and not IsSecret(spellID) and (spellID == "player" or spellID == "target") then
+        -- Aura events fire in bursts during group play. The parse cache
+        -- only feeds aura-derived estimates, so coalesce its rebuilds to
+        -- at most one per second; the tooltip refresh still runs for
+        -- every aura change and reads live values when it lands.
+        local now = GetTime()
+        if not IsSecret(now) and type(now) == "number" and now - lastAuraInvalidation >= 1 then
+            lastAuraInvalidation = now
+            if DB then InvalidateCache() end
+        end
+        QueueTooltipRefresh(cur.spellID)
+    elseif globalInputEvents[event] or (playerInputEvents[event] and not IsSecret(spellID) and spellID == "player")
         or ((event == "UNIT_POWER_UPDATE" or event == "UNIT_MAXPOWER")
-            and not IsSecret(spellID) and spellID == "player" and not IsSecret(success) and success == "MANA")
-        or (event == "UNIT_AURA" and not IsSecret(spellID) and (spellID == "player" or spellID == "target")) then
+            and not IsSecret(spellID) and spellID == "player" and not IsSecret(success) and success == "MANA") then
         -- Descriptions can contain stat-scaled amounts, so invalidate public text
         -- along with derived estimates. Rebuilds share the existing queued callback.
         if event == "PLAYER_TALENT_UPDATE" then rankIndexDirty = true end
@@ -814,6 +832,12 @@ dataFrame:SetScript("OnEvent", function(_, event, spellID, success)
         end
     elseif event == "PLAYER_TARGET_CHANGED" then
         if DB and DB.showExpectedThroughput then QueueTooltipRefresh(cur.spellID) end
+    elseif event == "PLAYER_ENTERING_WORLD" then
+        -- Entering the world restores each spell's data-request budget.
+        -- Attempts still in flight keep theirs.
+        for requestedID in pairs(requests) do
+            if not pending[requestedID] then requests[requestedID] = nil end
+        end
     elseif event == "PLAYER_REGEN_ENABLED" then
         local deferred = cur.deferredRefresh
         if deferred and deferred.generation == cur.generation then

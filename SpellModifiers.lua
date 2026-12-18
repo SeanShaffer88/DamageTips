@@ -113,6 +113,12 @@ local function ReadCurseBonus()
 end
 
 function Modifiers.Get(model, crit, bonus, hasDirectCrit, eligibleTarget)
+    -- The talent node, aura and curse IDs in this file were captured on
+    -- verified builds. On any other build they can name different data,
+    -- so apply no modifier at all.
+    if not addon.BuildGate or not addon.BuildGate.ModelBuild() then
+        return crit, bonus, 1, nil
+    end
     local chance, critBonus, damageTaken = crit, bonus, 1
     local labels
     local modifier = model.critModifier
