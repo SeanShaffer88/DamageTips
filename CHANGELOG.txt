@@ -1,3 +1,12 @@
+1.6.9
+- Show power scaling for 184 spell ranks on WoW Forever build 71542.
+  Their data was checked against exact 71542 client exports.
+- Keep the basic tooltip path for Lightning Bolt, Fire Blast, and
+  Arcane Shot on 71542. Their data changed in this build and has not
+  been re-modeled.
+- Build 71427 stays unverified. Its spell data was not checked.
+- Offline checks passed. Not tested in-game.
+
 1.6.8
 - Keep spell models off on WoW Forever build 71427. Its spell data has
   not been checked against exact client exports yet, so 71427 keeps the
