@@ -1,4 +1,21 @@
-# DamageTips
+<p align="center"><img src="../Media/logo.png" width="180" alt="DamageTips logo"></p>
+
+<h1 align="center">DamageTips</h1>
+<p align="center"><strong>Add damage, healing, and mana details to WoW: Forever spell tooltips.</strong></p>
+
+<div align="center">
+
+[English](README.md) · [Español](../docs/i18n/README.es.md) · [Français](../docs/i18n/README.fr.md) · [Deutsch](../docs/i18n/README.de.md) · [Italiano](../docs/i18n/README.it.md) · [Português (Brasil)](../docs/i18n/README.pt-BR.md) · [Polski](../docs/i18n/README.pl.md) · [日本語](../docs/i18n/README.ja.md) · [简体中文](../docs/i18n/README.zh-Hans.md)
+
+[![Release](https://img.shields.io/github/v/release/SeanShaffer88/DamageTips?label=release)](https://github.com/SeanShaffer88/DamageTips/releases/tag/v1.6.9) · [![Checks](https://github.com/SeanShaffer88/DamageTips/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/SeanShaffer88/DamageTips/actions/workflows/verify.yml) · [![Game](https://img.shields.io/badge/WoW-Forever%201.60.1-blue)](../README.txt) · [![License](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](../LICENSE.txt)
+
+[Download ZIP](https://github.com/SeanShaffer88/DamageTips/releases/download/v1.6.9/DamageTips-1.6.9.zip) · [Release notes](https://github.com/SeanShaffer88/DamageTips/releases/tag/v1.6.9)
+
+</div>
+
+**Current release: 1.6.9.** Build 71542 has exact-export-checked power scaling for 184 spell ranks. Lightning Bolt, Fire Blast and Arcane Shot retain basic tooltips on 71542; 71427 is unverified. Offline checks passed; this release was not tested in-game. See the [71542 validation record](../docs/forever-71542-validation.md).
+
+The localized quick guides are machine-assisted and await native-language review. They do not imply a localized addon interface. The English documentation remains the detailed reference.
 
 Add damage, healing, and mana details to spell tooltips in WoW: Forever.
 
@@ -60,7 +77,7 @@ Click either screenshot to view it at full size. These examples are from an earl
 
 ## Compatibility
 
-DamageTips targets WoW Forever 1.60.1 (Interface 16001). **Spell and attack power scaling** and **Expected DPS and HPS** are off by default and appear only for supported ranks on builds **70888**, **70938**, and **71346**. Turn them on in **Lines**. Build 71346 supports power scaling for 58 ranks and expected damage or healing for 47.
+DamageTips targets WoW Forever 1.60.1 (Interface 16001). **Spell and attack power scaling** and **Expected DPS and HPS** are off by default and appear only for supported ranks on the checked builds. Historical checks include **70888**, **70938**, and **71346**. Current 1.6.9 adds exact-export-checked power scaling for 184 ranks on **71542**; 71427 remains unverified. See the release-specific note above. Turn them on in **Lines**. Build 71346 supports power scaling for 58 ranks and expected damage or healing for 47.
 
 DamageTips reads English and common German spell descriptions. In other languages, it can still show readable information from the game, such as mana cost.
 
